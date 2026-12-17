@@ -34,3 +34,8 @@ test("renderMarkdown escapes HTML", () => {
   const html = renderMarkdown("## Points\n- **Bold** <script>x</script>\n- [link](https://a.test)\nDone");
   assert.equal(html, '<h4>Points</h4><ul><li><strong>Bold</strong> &lt;script&gt;x&lt;/script&gt;</li><li><a href="https://a.test" target="_blank" rel="noopener">link</a></li></ul><p>Done</p>');
 });
+
+test("renderMarkdown escapes quotes in link URLs", () => {
+  const html = renderMarkdown('[x](https://a.test/"onmouseover="y)');
+  assert.ok(!html.includes('"onmouseover="'));
+});

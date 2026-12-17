@@ -30,7 +30,9 @@ async function summarize() {
         messages: buildMessages(page, $("#mode").value, settings.language, settings.maxChars),
       }),
     });
-    lastMarkdown = parseCompletion(await res.json());
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok && !data?.error) throw new Error(`API request failed (${res.status})`);
+    lastMarkdown = parseCompletion(data);
     show(renderMarkdown(lastMarkdown));
     $("#copy").hidden = false;
   } catch (e) {
