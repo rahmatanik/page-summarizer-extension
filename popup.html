@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header>
+    <select id="mode" aria-label="Summary style">
+      <option value="bullets">Bullet summary</option>
+      <option value="tldr">TL;DR</option>
+      <option value="takeaways">Key takeaways</option>
+      <option value="eli5">Explain simply</option>
+    </select>
+    <button id="go">Summarize</button>
+  </header>
+  <section id="out" aria-live="polite"><p class="muted">Select text to summarize only the selection, or run it on the whole page.</p></section>
+  <footer><button id="copy" class="link" hidden>Copy</button><a href="options.html" target="_blank">Settings</a></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

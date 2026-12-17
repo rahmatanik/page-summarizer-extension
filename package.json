@@ -1,0 +1,11 @@
+{
+  "name": "page-summarizer-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "zip": "zip -r page-summarizer.zip manifest.json popup.* options.* lib"
+  },
+  "license": "MIT"
+}
